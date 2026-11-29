@@ -1,0 +1,6 @@
+import OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R2_H2_R2
+import Mathlib
+
+theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R2_H2_R2.H3 := by
+  intro n hn
+  exact ⟨hn.2, OMA.R_Erdos1052_erdos_1052_R1.prod_eq_two_mul hn⟩
