@@ -2533,6 +2533,14 @@ theorem step_proof : OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1
 end OMA.P_Erdos1052_z3_e7_mod16_h3
 
 
-theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H3_R2_H3_R1.H2 :=
-  let ⟨A, hA⟩ := OMA.P_Erdos1052_z3_e7_mod16_h3.step_proof
-  ⟨A, fun n h hS he hcls c47 c61 _ => hA n h hS he hcls c47 c61⟩
+private theorem anc_solved : OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H3_R2.H3 :=
+  OMA.P_Erdos1052_z3_e7_mod16_h3.step_proof
+
+set_option maxHeartbeats 2000000 in
+set_option maxRecDepth 4096 in
+theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H3_R2_H3_R1.H2 := by
+  obtain ⟨A, hA⟩ := anc_solved
+  refine ⟨A, ?_⟩
+  intro n h0 h1 h2 h3 h4 h5
+  intros
+  exact hA n h0 h1 h2 h3 h4 h5
