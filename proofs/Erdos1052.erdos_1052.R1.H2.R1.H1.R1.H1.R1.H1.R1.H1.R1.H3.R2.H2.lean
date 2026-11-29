@@ -3656,7 +3656,8 @@ theorem closed427 : prefix427.valid := group3
 
 end ThreeFifth
 
-private theorem parent_H3 : OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1.H3 := by
+
+private theorem anc_solved : OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1.H3 := by
   refine ⟨63, ?_⟩
   intro n hn hthree hfive hmultiple
   by_contra! hlarge
@@ -3666,6 +3667,11 @@ private theorem parent_H3 : OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
   rcases hx with rfl | rfl <;> simp
 
+set_option maxHeartbeats 2000000 in
+set_option maxRecDepth 4096 in
 theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1_H3_R2.H2 := by
-  obtain ⟨A, hA⟩ := parent_H3
-  exact ⟨A, fun n h h3 h5 hdiv _ _ _ => hA n h h3 h5 hdiv⟩
+  obtain ⟨A, hA⟩ := anc_solved
+  refine ⟨A, ?_⟩
+  intro n c0 c1 c2 c3
+  intros
+  exact hA n c0 c1 c2 c3
